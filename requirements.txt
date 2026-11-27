@@ -1,4 +1,4 @@
 aiogram==3.13.1
 requests==2.32.3
 aiohttp==3.10.5
-cryptopay==0.0.1  # или используй прямые запросы к API
+cryptopay==0.1.3
