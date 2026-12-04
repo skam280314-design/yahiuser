@@ -28,6 +28,20 @@ async def admin_panel(message: Message):
         reply_markup=admin_kb()
     )
 
+# ===== Открытие панели по кнопке из главного меню =====
+@router.callback_query(F.data == "admin_panel")
+async def admin_panel_cb(callback: CallbackQuery):
+    if callback.from_user.id != ADMIN_ID:
+        await callback.answer("⛔ Нет доступа", show_alert=True)
+        return
+    await callback.message.delete()
+    await callback.message.answer_photo(
+        photo=FSInputFile(BANNERS["admin"]),
+        caption="🛡️ Админ-панель",
+        reply_markup=admin_kb()
+    )
+    await callback.answer()
+
 @router.callback_query(F.data == "admin_stats")
 async def stats(callback: CallbackQuery):
     if callback.from_user.id != ADMIN_ID:
