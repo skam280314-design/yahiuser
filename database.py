@@ -38,7 +38,6 @@ async def add_user(user_id: int, username: str = None):
         await db.commit()
 
 async def has_active_subscription(user_id: int) -> bool:
-    # Админ всегда с подпиской
     if user_id == ADMIN_ID:
         return True
 
@@ -57,7 +56,6 @@ async def set_subscription(user_id: int, days: int):
         await db.commit()
 
 async def remove_subscription(user_id: int):
-    """Снимает подписку у пользователя (обнуляет дату окончания)."""
     async with aiosqlite.connect(DB_PATH) as db:
         await db.execute(
             "UPDATE users SET subscription_until = NULL WHERE user_id = ?",
@@ -80,7 +78,7 @@ async def can_use_free_6letter(user_id: int) -> bool:
             )
             await db.commit()
         return True
-    return user[4] < 1  # лимит 1 в день
+    return user[4] < 1
 
 async def mark_free_6letter_used(user_id: int):
     today = datetime.now().date().isoformat()
