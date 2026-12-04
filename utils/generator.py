@@ -8,10 +8,10 @@ VOWELS = "aeiou"
 def generate_username(length: int) -> str:
     if length == 5:
         patterns = [
-            [0, 1, 0, 0, 1],  # C V C C V
-            [0, 1, 0, 1, 0],  # C V C V C
-            [1, 0, 0, 1, 0],  # V C C V C
-            [0, 0, 1, 0, 1],  # C C V C V
+            [0, 1, 0, 0, 1],
+            [0, 1, 0, 1, 0],
+            [1, 0, 0, 1, 0],
+            [0, 0, 1, 0, 1],
         ]
         pattern = random.choice(patterns)
         name = ""
