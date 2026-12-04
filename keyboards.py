@@ -1,13 +1,16 @@
 # keyboards.py
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
-def main_menu_kb():
-    return InlineKeyboardMarkup(inline_keyboard=[
+def main_menu_kb(is_admin: bool = False):
+    buttons = [
         [InlineKeyboardButton(text="🔍 Поиск юзернейма", callback_data="search")],
         [InlineKeyboardButton(text="👤 Профиль", callback_data="profile")],
         [InlineKeyboardButton(text="💎 Подписка", callback_data="subscription")],
         [InlineKeyboardButton(text="🎁 Промокод", callback_data="promo")],
-    ])
+    ]
+    if is_admin:
+        buttons.append([InlineKeyboardButton(text="🛡️ Админ-панель", callback_data="admin_panel")])
+    return InlineKeyboardMarkup(inline_keyboard=buttons)
 
 def search_kb():
     return InlineKeyboardMarkup(inline_keyboard=[
