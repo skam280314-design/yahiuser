@@ -1,19 +1,18 @@
 # utils/generator.py
 import random
 
-CONSONANTS = "bcdfghjklmnpqrstvwxyz"
+# Убраны буквы 'j' и 'f'
+CONSONANTS = "bcdghklmnpqrstvwxyz"
 VOWELS = "aeiou"
 
 def generate_username(length: int) -> str:
     if length == 5:
-        # Для 5 букв используем паттерн: Согласная-Гласная-Согласная-Согласная-Гласная
-        # Примеры: krast, vorni, trelo
         patterns = [
-    [0, 1, 0, 1, 1],  # CVCVV — например, "maria"
-    [0, 1, 0, 1, 0],  # CVCVC — например, "karam"
-    [1, 0, 0, 1, 0],  # VCCVC — например, "altar"
-    [0, 0, 1, 0, 1],  # CCVCV — например, "slava"
-]
+            [0, 1, 0, 0, 1],  # C V C C V
+            [0, 1, 0, 1, 0],  # C V C V C
+            [1, 0, 0, 1, 0],  # V C C V C
+            [0, 0, 1, 0, 1],  # C C V C V
+        ]
         pattern = random.choice(patterns)
         name = ""
         for p in pattern:
@@ -22,8 +21,7 @@ def generate_username(length: int) -> str:
             else:
                 name += random.choice(VOWELS)
         return name
-    
-    # Для 6 букв оставляем старую логику (чередование)
+
     name = ""
     while len(name) < length:
         if len(name) % 2 == 0:
